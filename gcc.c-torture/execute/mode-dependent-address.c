@@ -1,4 +1,5 @@
 /* { dg-require-effective-target stdint_types } */
+/* { dg-require-effective-target int32plus } */
 
 #include <stdint.h>
 #include <string.h>

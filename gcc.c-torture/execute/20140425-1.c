@@ -1,3 +1,4 @@
+/* { dg-require-effective-target int32plus } */
 /* PR target/60941 */
 /* Reported by Martin Husemann <martin@netbsd.org> */
 
