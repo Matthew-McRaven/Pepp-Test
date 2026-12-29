@@ -1,4 +1,5 @@
 /* { dg-skip-if "requires qsort" { freestanding } }  */
+/* { dg-xfail-if "the C library has no qsort" { *-*-* } } */
 
 #include <stdlib.h>
 
