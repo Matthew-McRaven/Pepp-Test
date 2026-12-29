@@ -2,6 +2,7 @@
 /* Testcase by Hannes Domani <ssbssa@yahoo.de> */
 
 /* { dg-require-effective-target indirect_jumps } */
+/* { dg-xfail-if "the C library has no setjmp.h" { *-*-* } } */
 
 #include <setjmp.h>
 #include <stdbool.h>
