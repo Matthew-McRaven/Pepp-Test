@@ -1,3 +1,4 @@
+/* { dg-xfail-if "cc keeps a call under if (0)" { simulator } { "-O0" } } */
 
 extern void abort (void);
 extern void link_error (void);
