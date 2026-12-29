@@ -1,3 +1,4 @@
+/* { dg-xfail-if "the C library has no mempcpy" { *-*-* } } */
 /* Copyright (C) 2003  Free Software Foundation.
 
    Test equal pointer optimizations don't break anything.
