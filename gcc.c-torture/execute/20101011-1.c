@@ -2,6 +2,7 @@
 /* With -fnon-call-exceptions 0 / 0 should not be eliminated.  */
 /* { dg-additional-options "-DSIGNAL_SUPPRESS" { target { ! signal } } } */
 /* { dg-additional-options "-mcheck-zero-division" { target { loongarch*-*-* } } } */
+/* { dg-skip-if "the C library has no signal.h" { pep10-*-* } } */
 
 #ifdef SIGNAL_SUPPRESS
 # define DO_TEST 0
