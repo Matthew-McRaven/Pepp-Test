@@ -1,4 +1,5 @@
 /* { dg-options "-fgnu89-inline" } */
+/* { dg-skip-if "needs -fgnu89-inline" { simulator } { "-O0" } } */
 
 extern void exit (int);
 

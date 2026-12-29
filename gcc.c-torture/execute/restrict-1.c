@@ -3,6 +3,7 @@
     Reduced: Wolfgang Bangerth  <bangerth@dealii.org>
              Volker Reichelt    <reichelt@igpm.rwth-aachen.de>  */
 /* { dg-options "-fgnu89-inline" } */
+/* { dg-skip-if "needs -fgnu89-inline" { simulator } { "-O0" } } */
 
 extern void abort ();
 

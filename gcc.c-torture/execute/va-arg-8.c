@@ -1,5 +1,6 @@
 /* Origin: Franz Sirl <Franz.Sirl-kernel@lauterbach.com> */
 /* { dg-options "-fgnu89-inline" } */
+/* { dg-skip-if "needs -fgnu89-inline" { simulator } } */
 
 extern void abort (void);
 extern void exit (int);

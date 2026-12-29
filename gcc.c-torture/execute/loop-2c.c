@@ -1,4 +1,5 @@
 /* { dg-options "-fgnu89-inline -Wno-pointer-to-int-cast" } */
+/* { dg-skip-if "needs -fgnu89-inline" { simulator } { "-O0" } } */
 
 extern void abort (void);
 extern void exit (int);

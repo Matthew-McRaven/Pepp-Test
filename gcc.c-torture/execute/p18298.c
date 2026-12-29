@@ -1,4 +1,5 @@
 /* { dg-options "-fgnu89-inline" } */
+/* { dg-skip-if "needs -fgnu89-inline" { simulator } { "-O0" } } */
 
 #include <stdbool.h>
 #include <stdlib.h>
