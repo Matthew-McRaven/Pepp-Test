@@ -1,3 +1,4 @@
+/* { dg-skip-if "exceeds the step limit" { simulator } } */
 void abort (void);
 void exit (int);
 
