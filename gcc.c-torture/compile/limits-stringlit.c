@@ -1,4 +1,5 @@
 /* { dg-skip-if "Array too big" { avr-*-* pdp11-*-* msp430-*-* } } */ 
+/* { dg-require-effective-target size24plus } */
 
 #define STR2 "012345678901234567890123456789012345678901234567890123456789\
 0123456789012345678901234567890123456789"
