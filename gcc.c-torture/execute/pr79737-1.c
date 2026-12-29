@@ -1,3 +1,4 @@
+/* { dg-skip-if "cc does not support __extension__" { pep10-*-* } } */
 /* PR tree-optimization/79737 */
 
 #if __SIZEOF_INT__ < 4
