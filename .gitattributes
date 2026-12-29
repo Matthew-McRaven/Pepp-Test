@@ -1,0 +1,4 @@
+# The files copied from GCC must match upstream byte for byte, so line endings must not change.
+gcc.c-torture/** -text
+gcc.dg/** -text
+gcc.target/** -text
