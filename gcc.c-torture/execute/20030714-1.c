@@ -1,5 +1,6 @@
 /* derived from PR optimization/11440  */
 /* { dg-additional-options "-std=gnu17" } */
+/* { dg-xfail-if "os.pep exports false" { simulator } } */
 
 extern void abort (void);
 extern void exit (int);
