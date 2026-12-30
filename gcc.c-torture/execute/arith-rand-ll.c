@@ -1,4 +1,4 @@
-/* { dg-skip-if "exceeds the step limit" { simulator } } */
+/* { dg-skip-if "exceeds the step limit" { pep10-*-* && simulator } } */
 void abort (void);
 void exit (int);
 
