@@ -1,14 +1,12 @@
 # Compiler corpus
 
-`manifest.json` lists the C programs used to measure and test Pepp's C compiler. The tools in `test/corpus` of Pepp find
-programs through the manifest, never by listing a directory.
+The C programs in this directory measure and test Pepp's C compiler. `benchmarks/` holds the programs written
+independently of the compiler's passes, and `programs/` the others. Pepp's tools average the benchmarks apart from the
+other programs.
 
-Each entry gives a `name` and a `source` path relative to this directory. For an entry with `skip`, the tools report the
-reason instead of running the program.
-
-`benchmarks/` holds the programs written independently of the compiler's passes, and `programs/` the others. An entry of
-a benchmark also has `"benchmark": true`. Pepp's tools average the benchmarks apart from the other programs. A name must
-be unique across both directories.
+The tools in `test/corpus` of Pepp run each `.c` file at the top of the two directories, and name the program after the
+file, without `.c`. The name must be unique across both directories. A subdirectory holds the files included by the
+program of that name.
 
 The programs do no input or output. `main` compares the program's result with a constant, and returns 0 only if they
 are equal. A program includes the standard header of each library function it calls, but never a file of Pepp. Each
