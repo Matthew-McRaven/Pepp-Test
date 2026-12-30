@@ -6,7 +6,7 @@
  */
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/umm_malloc.h of https://github.com/rhempel/umm_malloc
-   at commit 6c78f70b6ee3, under the MIT license in data/about/dep/umm-malloc.txt. The first version of this file in
+   at commit 6c78f70b6ee3, under the MIT license in corpus/licenses/umm-malloc.txt. The first version of this file in
    Pepp's git history is the unmodified original.
 
    - Removed the #include directive of stdint.h. */

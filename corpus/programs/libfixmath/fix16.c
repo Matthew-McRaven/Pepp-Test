@@ -1,6 +1,6 @@
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from libfixmath/fix16.c of
    https://github.com/PetteriAimonen/libfixmath at commit 27afec42fc5c, under the MIT license in
-   data/about/dep/libfixmath.txt. The first version of this file in Pepp's git history is the unmodified original.
+   corpus/licenses/libfixmath.txt. The first version of this file in Pepp's git history is the unmodified original.
 
    - Removed every function except fix16_mul, clz, fix16_div, fix16_mod, fix16_lerp8 and fix16_lerp16.
    - Removed the options FIXMATH_NO_64BIT, FIXMATH_OPTIMIZE_8BIT and FIXMATH_NO_HARD_DIVISION, and the implementations

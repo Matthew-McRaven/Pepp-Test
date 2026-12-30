@@ -29,8 +29,8 @@
  */
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from pcg_basic.h of https://github.com/imneme/pcg-c-basic at
-   commit bc39cd76ac3d, under the Apache License 2.0 in data/about/dep/apache-2.0.txt. The first version of this file in
-   Pepp's git history is the unmodified original.
+   commit bc39cd76ac3d, under the Apache License 2.0 in corpus/licenses/apache-2.0.txt. The first version of this file
+   in Pepp's git history is the unmodified original.
 
    - Replaced the #include directive of inttypes.h with typedefs of uint32_t and uint64_t. */
 

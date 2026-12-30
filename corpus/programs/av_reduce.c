@@ -20,7 +20,7 @@
  */
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from libavutil/rational.c of https://github.com/FFmpeg/FFmpeg at
-   commit 17390c2aafca, under the GNU Lesser General Public License in data/about/dep/lgpl-2.1.txt. Pepp's git history
+   commit 17390c2aafca, under the GNU Lesser General Public License in corpus/licenses/lgpl-2.1.txt. Pepp's git history
    holds the unmodified originals of rational.c and of the joined files under test/corpus/programs/av_reduce.
 
    - Kept only av_reduce, av_mul_q, av_div_q, av_add_q and av_sub_q of rational.c.

@@ -1,6 +1,6 @@
 /* Modified for Pepp by Matthew McRaven on 2026-12-22, from cpputest/support_umm_malloc.h of
    https://github.com/rhempel/umm_malloc at commit 6c78f70b6ee3, under the MIT license in
-   data/about/dep/umm-malloc.txt. The first version of this file in Pepp's git history is the unmodified original.
+   corpus/licenses/umm-malloc.txt. The first version of this file in Pepp's git history is the unmodified original.
 
    - Removed the #include directives of stdbool.h and stdint.h. Changed <umm_malloc_cfg.h> to "umm_malloc_cfg.h",
      since Pepp's compiler searches only the -I directories for a header name in <>.

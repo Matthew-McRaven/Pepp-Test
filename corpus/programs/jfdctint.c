@@ -47,7 +47,7 @@
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-22, from bench/kernel/jfdctint of
    https://github.com/tacle/tacle-bench at commit c6a0d73e47bb. The first version of this file in Pepp's git history is
-   the unmodified original. The README cited above is data/about/dep/ijg.txt.
+   the unmodified original. The README cited above is corpus/licenses/ijg.txt.
 
    - Declared the temporaries of the transform, the seed and the checksum as long, since products exceed a 16-bit int.
    - Replaced a left shift of values which can be negative with a multiplication.

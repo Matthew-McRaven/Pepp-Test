@@ -7,8 +7,8 @@
 // pi = 3.1415926536897932384626
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from generated/cordic-32.h of https://github.com/johnhw/cordic at
-   commit b32d0fae7bbf, under the MIT license in data/about/dep/cordic.txt. The first version of this file in Pepp's git
-   history is the unmodified original.
+   commit b32d0fae7bbf, under the MIT license in corpus/licenses/cordic.txt. The first version of this file in Pepp's
+   git history is the unmodified original.
 
    - Added the suffix _32 to the function, the table and the macros, since cordic-16.h defines the same names.
    - Changed int to int32_t, except for the loop index and the count of iterations, since Pep/10's int has 16 bits. The

@@ -29,8 +29,8 @@
  */
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from pcg_basic.c of https://github.com/imneme/pcg-c-basic at
-   commit bc39cd76ac3d, under the Apache License 2.0 in data/about/dep/apache-2.0.txt. The first version of this file in
-   Pepp's git history is the unmodified original.
+   commit bc39cd76ac3d, under the Apache License 2.0 in corpus/licenses/apache-2.0.txt. The first version of this file
+   in Pepp's git history is the unmodified original.
 
    - Changed the path of pcg_basic.h.
    - Added checksum, record, bounds and main, which returns a checksum of the numbers drawn.

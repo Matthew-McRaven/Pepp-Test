@@ -16,7 +16,7 @@
  */
 
 /* Calls functions of https://github.com/imneme/pcg-c at commit 83252d9c23df, under the MIT license in
-   data/about/dep/pcg-c.txt. */
+   corpus/licenses/pcg-c.txt. */
 
 // Draws random 64-bit numbers, with 64-bit remainders, products and shifts, and inline functions.
 

@@ -16,7 +16,7 @@
  */
 
 /* Calls the functions of https://github.com/johnhw/cordic at commit b32d0fae7bbf, under the MIT license in
-   data/about/dep/cordic.txt. cordic/cordic-16.h is the unmodified original. */
+   corpus/licenses/cordic.txt. cordic/cordic-16.h is the unmodified original. */
 
 // Computes sines and cosines in 16-bit and 32-bit fixed point, with signed right shifts by a variable count.
 

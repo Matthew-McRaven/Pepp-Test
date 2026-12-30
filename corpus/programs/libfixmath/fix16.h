@@ -1,6 +1,6 @@
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from libfixmath/fix16.h of
    https://github.com/PetteriAimonen/libfixmath at commit 27afec42fc5c, under the MIT license in
-   data/about/dep/libfixmath.txt. The first version of this file in Pepp's git history is the unmodified original.
+   corpus/licenses/libfixmath.txt. The first version of this file in Pepp's git history is the unmodified original.
 
    - Removed every declaration and macro which fix16.c doesn't use, including the conversions from and to float and
      double.

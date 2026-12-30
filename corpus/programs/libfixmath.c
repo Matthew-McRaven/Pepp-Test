@@ -16,7 +16,7 @@
  */
 
 /* Calls functions of https://github.com/PetteriAimonen/libfixmath at commit 27afec42fc5c, under the MIT license in
-   data/about/dep/libfixmath.txt. */
+   corpus/licenses/libfixmath.txt. */
 
 // Computes with 16.16 fixed point, with 32-bit divisions, 64-bit products and signed 64-bit shifts by a variable.
 

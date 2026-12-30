@@ -34,7 +34,7 @@
  */
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from include/pcg_variants.h of https://github.com/imneme/pcg-c at
-   commit 83252d9c23df, under the MIT license in data/about/dep/pcg-c.txt. The first version of this file in Pepp's git
+   commit 83252d9c23df, under the MIT license in corpus/licenses/pcg-c.txt. The first version of this file in Pepp's git
    history is the unmodified original.
 
    - Removed every function except the eight below, with every type, macro and comment that those do not need.

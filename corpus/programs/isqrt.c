@@ -2,7 +2,7 @@
 // Max line length is 57, to fit in hacker.book.
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from isqrt.c.txt of https://github.com/hcs0/Hackers-Delight at
-   commit 2bcb559da638, under the terms in data/about/dep/hackers-delight.txt. The first version of this file in Pepp's
+   commit 2bcb559da638, under the terms in corpus/licenses/hackers-delight.txt. The first version of this file in Pepp's
    git history is the unmodified original.
 
    - Removed the #include directives and the functions nlz, nbits, isqrt2, isqrt3, isqrt4 and isqrt5, with their

@@ -1,5 +1,5 @@
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from test.c of https://github.com/kokke/tiny-AES-c at commit
-   23856752fbd1, under the Unlicense in data/about/dep/tiny-aes.txt. The first version of this file in Pepp's git
+   23856752fbd1, under the Unlicense in corpus/licenses/tiny-aes.txt. The first version of this file in Pepp's git
    history is the unmodified original.
 
    - Removed the #include directive of stdio.h. Replaced stdint.h with a definition of uint8_t, and included

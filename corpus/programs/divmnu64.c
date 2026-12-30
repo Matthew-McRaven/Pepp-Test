@@ -4,7 +4,7 @@ words. Here a "word" is 32 bits. This routine is designed for a 64-bit
 machine which has a 64/64 division instruction. */
 
 /* Modified for Pepp by Matthew McRaven on 2026-12-26, from divmnu64.c.txt of https://github.com/hcs0/Hackers-Delight at
-   commit 2bcb559da638, under the terms in data/about/dep/hackers-delight.txt. The first version of this file in Pepp's
+   commit 2bcb559da638, under the terms in corpus/licenses/hackers-delight.txt. The first version of this file in Pepp's
    git history is the unmodified original.
 
    - Replaced the #include directives with definitions of NULL and uint32_t.
