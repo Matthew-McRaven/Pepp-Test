@@ -7,7 +7,7 @@ Test programs for the Pepp repository
 https://github.com/gcc-mirror/gcc at commit `b7da91af0cdfb529d09ebd8213d7a64e15aa2a36` (`basepoints/gcc-17-7997`).
 
 - From `gcc.c-torture`, the directories `compile` and `execute` are copied. `ChangeLog.0`, `compat` and `unsorted` are
-  left out.
+  left out. Later commits delete `execute/builtins` and `execute/ieee`, which check nothing required of Pepp by C23.
 - From `gcc.dg` and `gcc.target`, only the seven files included by tests of `gcc.c-torture` are copied.
 
 Later commits delete the tests that Pepp does not support, one commit per reason.
