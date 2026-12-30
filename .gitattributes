@@ -2,3 +2,6 @@
 gcc.c-torture/** -text
 gcc.dg/** -text
 gcc.target/** -text
+# The corpus programs must be the same bytes on each platform.
+corpus/** -text
+corpus/programs/*.bin binary
