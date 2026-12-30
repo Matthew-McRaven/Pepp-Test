@@ -1,6 +1,5 @@
 /* { dg-options "-O2 -ftree-vectorize -fno-vect-cost-model" } */
 /* { dg-additional-options "-fno-common" { target hppa*-*-hpux* } } */
-/* { dg-xfail-if "the alignment exceeds the maximum of the target" { *-*-* } } */
 
 #define SIZE 128
 unsigned short _Alignas (16) in[SIZE];
