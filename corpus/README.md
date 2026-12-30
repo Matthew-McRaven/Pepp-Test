@@ -8,11 +8,12 @@ with `skip`, the tools report the reason instead of running the program. `"bench
 independently of the compiler's passes. Pepp's tools average these programs apart from the others.
 
 The programs in `programs/` do no input or output, and report only through `main`'s result. A program includes the
-standard header of each library function it calls, and no file of Pepp by its path. Each program has a comment saying
+standard header of each library function it calls, but never a file of Pepp. Each program has a comment saying
 what it exercises. In a program adapted from another project, the upstream header and then a notice come before that
 comment. The notice gives the source commit, the date and every change. A later edit of such a file must update the list
 and the date. When you add a program, keep every `int` within 16 bits and every `long` within 32, then copy its result
-from `make results` into `manifest.json`. For a program from a new project, add its license to `licenses/`.
+from `make results` into `manifest.json`. For a program from a new project, add its license to `licenses/` and
+to the table in `licenses/README.md`.
 
 ## Coverage
 
@@ -47,5 +48,5 @@ A list may omit programs.
 | Bit-fields | `bit_fields` |
 | `volatile` records and arrays | none |
 | Floating point | none |
-| `printf` and `scanf` | none (the manifest skips the book figures calling them) |
+| `printf` and `scanf` | none |
 | Several source files in one program | none |

@@ -1,6 +1,9 @@
 # Pepp-Test
 Test programs for the Pepp repository
 
+To run a new directory of tests, also add it to `_partitions` in `test/corpus/CMakeLists.txt` of Pepp, and update the
+submodule `test/3rd/pepp-test` there.
+
 ## Tests from GCC
 
 `gcc.c-torture`, `gcc.dg` and `gcc.target` come from GCC's test suite, the directory `gcc/testsuite` of
@@ -30,8 +33,8 @@ state their own terms.
 `corpus` holds the C programs used to measure and test Pepp's C compiler. They come from
 https://github.com/Matthew-McRaven/Pepp at commit `3974e7502e9d5206d656c106c6a4227b2a40b30d`.
 
-- `corpus/programs` and `corpus/Makefile` are copies of the files in `test/corpus`.
-- `corpus/manifest.json` holds the entries of these programs, without those of the book figures.
+- `corpus/programs` and `corpus/Makefile` come from `test/corpus`. Later commits change some of the programs.
+- `corpus/manifest.json` holds the entries of `test/corpus/manifest.json`, except those of the book figures.
 - `corpus/licenses` holds the license texts from `data/about/dep`.
 
-Where a program's notice mentions Pepp's git history, it means the history of that repository.
+Where a program's notice mentions Pepp's git history, it means the history of the repository above.
