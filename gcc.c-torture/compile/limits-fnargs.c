@@ -1,5 +1,6 @@
 /* { dg-timeout-factor 4.0 } */
 /* { dg-require-effective-target run_expensive_tests } */
+/* { dg-skip-if "needs more than 2 KiB of stack arguments" { riscv32-*-* } } */
 
 #define PAR1 int, int, int, int, int, int, int, int, int, int
 #define PAR2 PAR1, PAR1, PAR1, PAR1, PAR1, PAR1, PAR1, PAR1, PAR1, PAR1

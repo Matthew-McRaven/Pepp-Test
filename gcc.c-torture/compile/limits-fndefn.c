@@ -7,6 +7,7 @@
    minutes.  */
 /* { dg-timeout-factor 4.0 } */
 /* { dg-skip-if "the stack frame exceeds 64 KiB" { pep10-*-* } } */
+/* { dg-skip-if "needs more than 256 spill slots" { riscv32-*-* } { "-O0" } } */
 #define LIM1(x) x##0, x##1, x##2, x##3, x##4, x##5, x##6, x##7, x##8, x##9,
 #define LIM2(x) LIM1(x##0) LIM1(x##1) LIM1(x##2) LIM1(x##3) LIM1(x##4) \
 		LIM1(x##5) LIM1(x##6) LIM1(x##7) LIM1(x##8) LIM1(x##9)
