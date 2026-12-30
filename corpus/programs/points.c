@@ -47,5 +47,5 @@ int main(void) {
   const struct point offset = {10, 10};
   for (int i = 0; i < 5; ++i) path[i] = add(path[i], offset);
   const struct rect box = bounds(path, 5);
-  return (box.max.x - box.min.x) * (box.max.y - box.min.y);
+  return (box.max.x - box.min.x) * (box.max.y - box.min.y) != 90;
 }

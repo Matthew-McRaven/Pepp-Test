@@ -13,22 +13,19 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# `make results` compiles each program with the host compiler and prints the result of `main`. Copy each result into
-# manifest.json. Pep/10's int has 16 bits, so a program computing a wider value prints a different result on the host.
+# `make check` compiles each program with the host compiler, runs it, and fails if any returns a nonzero status.
 CC ?= cc
 OUT ?= build
-PROGRAMS := $(basename $(notdir $(wildcard programs/*.c benchmarks/*.c)))
+PROGRAMS := $(addprefix $(OUT)/,$(basename $(notdir $(wildcard programs/*.c benchmarks/*.c))))
 
-results: $(addprefix $(OUT)/,$(PROGRAMS))
-	@for p in $(PROGRAMS); do printf '%s %s\n' "$$p" "$$($(OUT)/$$p)"; done
+check: $(PROGRAMS)
+	@failed=0; for p in $(PROGRAMS); do $$p || { echo "$$p returned $$?"; failed=1; }; done; exit $$failed
 
 vpath %.c programs benchmarks
 $(OUT)/%: %.c | $(OUT)
-	printf '#include <stdio.h>\nint corpus_main(void);\nint main(void) { printf("%%d", corpus_main()); }\n' > $@.wrap.c
-	$(CC) -std=c2x -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all -Dmain=corpus_main -c -o $@.o $<
-	$(CC) -fsanitize=undefined -o $@ $@.o $@.wrap.c
+	$(CC) -std=c2x -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all -o $@ $<
 
 $(OUT):
 	mkdir -p $@
 
-.PHONY: results
+.PHONY: check

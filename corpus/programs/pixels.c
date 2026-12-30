@@ -50,5 +50,5 @@ int main(void) {
     const unsigned short second = pack(colors[next][0], colors[next][1], colors[next][2]);
     checksum = (unsigned short)((checksum << 1) ^ blend(first, second));
   }
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 28766;
 }

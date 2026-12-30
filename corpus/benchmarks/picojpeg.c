@@ -11,13 +11,13 @@
 
    SPDX-License-Identifier: GPL-3.0-or-later */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/picojpeg/picojpeg_test.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/picojpeg/picojpeg_test.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70. The first version of this file in Pepp's git history
    is the unmodified original.
 
    - Removed the #include directives of support.h and picojpeg.h, and included the decoder, picojpeg/libpicojpeg.c.
-   - Replaced the benchmark harness, with its scale factors and expected last block, by a main which returns a checksum
-     of every decoded block and the final status.
+   - Replaced the benchmark harness, with its scale factors and expected last block, by a main which compares a
+     checksum of every decoded block and the final status with a constant.
    - Changed the decoding loop to stop at any nonzero status, since it never ended after an error.
    - Removed the editor settings at the end.
    - Added a description of the program. */
@@ -144,5 +144,5 @@ main (void)
 			      4 * pInfo.m_pMCUBufB[i]);
     }
 
-  return (checksum * 31 + status) & 0x7FFF;
+  return ((checksum * 31 + status) & 0x7FFF) != 9675;
 }

@@ -37,5 +37,5 @@ int main(void) {
     else sum = b + a;
     total += sum;
   }
-  return total;
+  return total != 3040;
 }

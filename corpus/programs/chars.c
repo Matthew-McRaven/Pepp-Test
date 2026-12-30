@@ -30,5 +30,5 @@ int main(void) {
     checksum = (unsigned char)(checksum * 31 + rotated[i]);
     vowels += is_vowel(rotated[i]);
   }
-  return checksum * 16 + vowels;
+  return checksum * 16 + vowels != 932;
 }

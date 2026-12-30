@@ -17,4 +17,4 @@
 // Multiplies the result of a recursive call, so the call is not in tail position.
 static int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }
 
-int main(void) { return fact(7); }
+int main(void) { return fact(7) != 5040; }

@@ -57,5 +57,5 @@ int main(void) {
     for (int j = 0; j < 7; ++j) r.values[j] = (char)((i + j) % 26);
     sum += element_pointer(r, i);
   }
-  return sum;
+  return sum != 3331;
 }

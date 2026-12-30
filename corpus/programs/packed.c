@@ -39,5 +39,5 @@ int main(void) {
   _BitInt(32) sum = 0;
   for (int i = 0; i < record_count; ++i) sum += records[i].tag * records[i].value + records[i].count;
   for (unsigned i = 0; i < sizeof bytes; ++i) sum += bytes[i];
-  return (int)(sum % 10007) + (int)sizeof records;
+  return (int)(sum % 10007) + (int)sizeof records != 6785;
 }

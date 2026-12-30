@@ -104,5 +104,5 @@ int main(void) {
     low = (low + text[i]) % 251;
     high = (high + low) % 127;
   }
-  return (high * 256 + low) ^ size;
+  return ((high * 256 + low) ^ size) != 4149;
 }

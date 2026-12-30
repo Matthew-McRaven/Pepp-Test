@@ -30,4 +30,4 @@ static long scale(int gain, int divisor, int limit) {
   return total;
 }
 
-int main(void) { return (int)(scale(190, 7, 9000) / 100); }
+int main(void) { return (int)(scale(190, 7, 9000) / 100) != 7639; }

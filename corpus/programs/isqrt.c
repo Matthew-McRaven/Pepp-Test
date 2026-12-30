@@ -1,7 +1,7 @@
 // Programs for computing the integer square root.
 // Max line length is 57, to fit in hacker.book.
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from isqrt.c.txt of https://github.com/hcs0/Hackers-Delight at
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from isqrt.c.txt of https://github.com/hcs0/Hackers-Delight at
    commit 2bcb559da638, under the terms in corpus/licenses/hackers-delight.txt. The first version of this file in Pepp's
    git history is the unmodified original.
 
@@ -10,7 +10,7 @@
    - Removed the test pairs above 65535 and the line of isqrt1 for such values.
    - Replaced error and the global errors with a count local to main. Removed the output to stdout.
    - main takes void, and divides the size of the test table by the size of an element instead of 4.
-   - main returns the sum of the roots, or the negated count of errors if any root is wrong.
+   - main returns 0 only if each root and the sum of the roots are correct.
    - Added a description of the program. */
 
 // Computes integer square roots by Newton's method, with 16-bit unsigned division and shifts by a variable count.
@@ -56,5 +56,5 @@ int main(void) {
       if (r != test[i+1]) errors = errors + 1;
       sum = sum + r;}
 
-   return errors == 0 ? sum : -errors;
+   return (errors == 0 ? sum : -errors) != 456;
 }

@@ -31,5 +31,5 @@ int main(void) {
     checksum ^= (unsigned _BitInt(16))bits;
     bits >>= 16;
   }
-  return (int)(checksum & 0x7FFF);
+  return (int)(checksum & 0x7FFF) != 30210;
 }

@@ -22,4 +22,4 @@ static int sum_digits(int n, int sum) {
   return sum_digits(n / 10, sum + n % 10);
 }
 
-int main(void) { return gcd(1071, 462) * 100 + sum_digits(12345, 0); }
+int main(void) { return gcd(1071, 462) * 100 + sum_digits(12345, 0) != 2115; }

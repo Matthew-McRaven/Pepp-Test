@@ -31,5 +31,5 @@ int main(void) {
   int trace = 0;
   for (int i = 0; i < N; ++i) trace += c[i][i];
   const int corners = c[0][0] + c[0][N - 1] + c[N - 1][0] + c[N - 1][N - 1];
-  return trace * 100 + corners;
+  return trace * 100 + corners != 3941;
 }

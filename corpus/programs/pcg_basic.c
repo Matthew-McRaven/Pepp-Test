@@ -28,12 +28,12 @@
  * your project.
  */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from pcg_basic.c of https://github.com/imneme/pcg-c-basic at
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from pcg_basic.c of https://github.com/imneme/pcg-c-basic at
    commit bc39cd76ac3d, under the Apache License 2.0 in corpus/licenses/apache-2.0.txt. The first version of this file
    in Pepp's git history is the unmodified original.
 
    - Changed the path of pcg_basic.h.
-   - Added checksum, record, bounds and main, which returns a checksum of the numbers drawn.
+   - Added checksum, record, bounds and main, which compares a checksum of the numbers drawn with a constant.
    - Added a description of the program. */
 
 // Draws random 32-bit numbers, with 32-bit rotations by a variable, 32-bit remainders and 64-bit products.
@@ -150,5 +150,5 @@ int main(void)
     record(pcg32_boundedrand(6));
     pcg32_srandom(42, 54);
     record(pcg32_random());
-    return checksum & 0x7FFF;
+    return (checksum & 0x7FFF) != 15645;
 }

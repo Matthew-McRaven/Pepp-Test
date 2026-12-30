@@ -22,7 +22,7 @@
 
 */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-22, from
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from
    bench/parallel/PapaBench/sw/airborne/autopilot/gps_ubx.c of https://github.com/tacle/tacle-bench at commit
    c6a0d73e47bb.
 
@@ -210,5 +210,5 @@ int main(void) {
   checksum = fold(checksum, ck_b);
   checksum = fold(checksum, ubx_len);
   checksum = fold(checksum, ubx_msg_idx);
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 28682;
 }

@@ -43,5 +43,5 @@ static void apply(struct account *account, int amount) {
 int main(void) {
   for (int i = 0; i < 9; ++i) apply(&accounts[i % 3], amounts[i]);
   for (int i = 0; i < 3; ++i) checksum = checksum * 3 + accounts[i].balance + accounts[i].withdrawals;
-  return checksum + net;
+  return checksum + net != 3831;
 }

@@ -10,7 +10,7 @@
 
    SPDX-License-Identifier: GPL-3.0-or-later */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/nettle-sha256/nettle-sha256.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/nettle-sha256/nettle-sha256.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70. The first version of this file in Pepp's git history
    is the unmodified original.
 
@@ -19,9 +19,9 @@
    - Removed the assertions and an unreachable call of abort.
    - Removed struct nettle_hash, its table and its three function types. The harness called each hash function through
      a pointer to an incompatible type, which C leaves undefined.
-   - Replaced the benchmark harness, with its scale factors and expected digest, by a main which returns a checksum of
-     two digests. The second message is longer than a block. main passes it in two parts, and the second part completes
-     the block started by the first.
+   - Replaced the benchmark harness, with its scale factors and expected digest, by a main which compares a checksum
+     of two digests with a constant. The second message is longer than a block. main passes it in two parts, and the
+     second part completes the block started by the first.
    - Removed the editor settings at the end.
    - Added a description of the program. */
 
@@ -396,5 +396,5 @@ int main(void) {
     for (i = 0; i < SHA256_DIGEST_SIZE; i++) checksum = (unsigned short)(checksum * 31 + buffer[i]);
   }
 
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 13901;
 }

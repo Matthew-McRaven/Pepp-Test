@@ -50,5 +50,5 @@ int main(void) {
     total += weigh_pointer(data, count);
     total += pick_pointer(r & 1);
   }
-  return total;
+  return total != 4956;
 }

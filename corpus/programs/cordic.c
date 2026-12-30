@@ -48,5 +48,5 @@ int main(void) {
     record_32(s_32);
     record_32(c_32);
   }
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 31646;
 }

@@ -1,4 +1,4 @@
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from test.c of https://github.com/kokke/tiny-AES-c at commit
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from test.c of https://github.com/kokke/tiny-AES-c at commit
    23856752fbd1, under the Unlicense in corpus/licenses/tiny-aes.txt. The first version of this file in Pepp's git
    history is the unmodified original.
 
@@ -9,7 +9,8 @@
      size keeps its branches.
    - Split the sum of the six test calls into one statement per call, in the same order. C does not specify which
      call of a sum runs first (C23 6.5.2.2p8), and each call now updates the checksum.
-   - main records the count of failures and returns the low 15 bits of the checksum instead of the count.
+   - main records the count of failures and compares the low 15 bits of the checksum with a constant
+     instead of returning the count. It returns 1 instead of 0 if no key size is defined.
    - phex records each byte instead of printing it. Removed the comment above it.
    - Removed the headings and newlines printed by test_encrypt_ecb_verbose, with their comments.
    - In each test, replaced the printed heading with a record of the computed bytes, SUCCESS with a record of 0 and
@@ -64,7 +65,7 @@ int main(void)
 #elif defined(AES192)
 #elif defined(AES128)
 #else
-    return 0;
+    return 1;
 #endif
 
     exit = test_encrypt_cbc();
@@ -76,7 +77,7 @@ int main(void)
     test_encrypt_ecb_verbose();
 
     record(exit);
-    return checksum & 0x7FFF;
+    return (checksum & 0x7FFF) != 16979;
 }
 
 

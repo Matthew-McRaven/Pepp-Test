@@ -140,5 +140,5 @@ int main(void) {
 
   sum = (sum * 31 + summarize(root)) % 32749;
   sum = (sum * 31 + inserted * 100 + erased) % 32749;
-  return (int)((sum * 31 + found) % 32749);
+  return (int)((sum * 31 + found) % 32749) != 7843;
 }

@@ -47,4 +47,4 @@ int sum_overlapping(void) {
   return sum;
 }
 
-int main(void) { return sum_disjoint() + sum_overlapping(); }
+int main(void) { return sum_disjoint() + sum_overlapping() != 16256; }

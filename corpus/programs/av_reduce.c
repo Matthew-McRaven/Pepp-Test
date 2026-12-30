@@ -19,7 +19,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from libavutil/rational.c of https://github.com/FFmpeg/FFmpeg at
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from libavutil/rational.c of https://github.com/FFmpeg/FFmpeg at
    commit 17390c2aafca, under the GNU Lesser General Public License in corpus/licenses/lgpl-2.1.txt. Pepp's git history
    holds the unmodified originals of rational.c and of the joined files under test/corpus/programs/av_reduce.
 
@@ -34,7 +34,8 @@
      Pep/10's int has 16 bits.
    - Kept only the portable ff_ctzll, replaced av_always_inline with inline, and removed av_const.
    - Defined llabs, the limits and the integer types here.
-   - Added checksum, record, record_fraction, four tables and main, which returns a checksum of the results.
+   - Added checksum, record, record_fraction, four tables and main, which compares a checksum of the results
+     with a constant.
    - Added a description of the program. */
 
 // Reduces fractions and rescales integers, with signed 64-bit divisions, and 64-bit shifts by a variable.
@@ -352,5 +353,5 @@ int main(void)
                 record(av_rescale_rnd(values[i], factors[j][0], factors[j][1], roundings[k]));
             record(av_rescale(values[i], factors[j][0], factors[j][1]));
         }
-    return checksum & 0x7FFF;
+    return (checksum & 0x7FFF) != 588;
 }

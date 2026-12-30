@@ -1,4 +1,4 @@
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from cpputest/support_umm_malloc.cpp of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from cpputest/support_umm_malloc.cpp of
    https://github.com/rhempel/umm_malloc at commit 6c78f70b6ee3, under the MIT license in
    corpus/licenses/umm-malloc.txt. The first version of this file in Pepp's git history is the unmodified original.
 
@@ -17,8 +17,8 @@
      increments of failures. Removed the commented-out integrity and poison checks.
    - Replaced the time returned by stress_test with a checksum of the block index of each iteration's allocation.
    - Added main, which calls umm_init, runs stress_test for 1000 iterations through umm_test_functions, checks the
-     integrity of the heap, adds the final block list to the checksum and returns the low 15 bits of the sum of the
-     checksum and failures.
+     integrity of the heap, adds the final block list to the checksum and compares the low 15 bits of the sum of the
+     checksum and failures with a constant.
    - Added a description of the program. */
 
 // Stress-tests umm_malloc's best-fit allocator through a table of function pointers, and walks the block list.
@@ -252,7 +252,7 @@ uint64_t stress_test(int iterations, struct umm_test_functions *f) {
     return checksum;
 }
 
-// Returns the low 15 bits of the failure count plus a checksum of each iteration's block index and the final list.
+// The result is the low 15 bits of the failure count plus a checksum of each iteration's block index and final list.
 int main(void) {
     umm_init();
     uint16_t checksum = stress_test(1000, &umm_test_functions);
@@ -266,5 +266,5 @@ int main(void) {
         b = get_block_next(&umm_test_heap_config, b);
     } while (b);
 
-    return (checksum + failures) & 0x7FFF;
+    return ((checksum + failures) & 0x7FFF) != 28593;
 }

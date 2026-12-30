@@ -43,7 +43,7 @@
   Mountain View, California  94043
 */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-22, from bench/sequential/g723_enc of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from bench/sequential/g723_enc of
    https://github.com/tacle/tacle-bench at commit c6a0d73e47bb.
 
    - Added Sun's license notice from license.txt.
@@ -53,7 +53,7 @@
      g723_enc_fmult, of `dqm << 7` in g723_enc_quantize, and of `thr2 + ( thr2 >> 1 )`, `mag << 6` and `sr << 6` in
      g723_enc_update, since a result or a shift count can exceed what a 16-bit int allows.
    - Added g723_enc_fold, and replaced the comparison of the output sum in g723_enc_return with a checksum of the
-     outputs and the final state.
+     outputs and the final state. main compares the checksum with a constant.
    - Added a description of the program.
    - Reformatted with clang-format. */
 
@@ -754,5 +754,5 @@ int main(void) {
   g723_enc_init();
   g723_enc_main();
 
-  return (g723_enc_return());
+  return (g723_enc_return()) != 22301;
 }

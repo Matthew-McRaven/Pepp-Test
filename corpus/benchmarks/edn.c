@@ -16,7 +16,7 @@
 
    Permission to license under GPL obtained by email from Björn Lisper */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-22, from src/edn/libedn.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/edn/libedn.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70.
 
    - Removed `#include <string.h>`, `#include "support.h"`, the editor settings at the end of the file, and the macro
@@ -41,8 +41,8 @@
      d[3 * k], d[5 * k] and d[7 * k] in jpegdct, since n reaches 16.
    - Replaced `d -= 64` with `d -= 8 * p`, placed before `p -= 7`, in jpegdct. Each pass advances d by 8 * p elements
      (64, then 8), so upstream's `d -= 64` left d 56 elements before the array.
-   - Added fold and main. main replaces the comparison in verify_benchmark with a checksum of output, c, d and e, and of
-     a, which jpegdct writes and verify_benchmark ignores.
+   - Added fold and main. main compares a checksum with a constant instead of calling verify_benchmark. The checksum
+     covers output, c, d and e, and also a, which jpegdct writes and verify_benchmark ignores.
    - Added a description of the program.
    - The bodies of iir1 and codebook, the prototypes of the kernels, the macros N and ORDER, the values of in_a and
      in_b, and the declarations of a, b, c, d and output are unchanged.
@@ -333,5 +333,5 @@ int main(void) {
   checksum = fold(checksum, d);
   checksum = fold(checksum, e);
   for (int i = 0; i < 200; ++i) checksum = fold(checksum, a[i]);
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 30043;
 }

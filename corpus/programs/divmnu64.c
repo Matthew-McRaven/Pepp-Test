@@ -3,7 +3,7 @@ n-m+1-word quotient and m-word remainder. The bignums are in arrays of
 words. Here a "word" is 32 bits. This routine is designed for a 64-bit
 machine which has a 64/64 division instruction. */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from divmnu64.c.txt of https://github.com/hcs0/Hackers-Delight at
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from divmnu64.c.txt of https://github.com/hcs0/Hackers-Delight at
    commit 2bcb559da638, under the terms in corpus/licenses/hackers-delight.txt. The first version of this file in Pepp's
    git history is the unmodified original.
 
@@ -11,10 +11,11 @@ machine which has a 64/64 division instruction. */
    - Changed the type of each 32-bit word from unsigned to uint32_t, since Pep/10's unsigned has 16 bits.
    - Replaced the two calls of alloca in divmnu with arrays of five words, enough for the longest dividend.
    - Removed dumpit, the output to stdout and the count of cases.
-   - main takes void, and returns the number of errors instead of 0.
+   - main takes void, and returns 0 only if it counts three errors.
    - Added a description of the program. */
 
-// Divides numbers of up to four 32-bit words by Knuth's Algorithm D. The first three cases fail, so main returns 3.
+// Divides numbers of up to four 32-bit words by Knuth's Algorithm D. main expects three errors, one from each of the
+// first three cases.
 
 #define NULL ((void *)0)
 
@@ -225,5 +226,5 @@ int main(void) {
       i = i + 2 + m + n + max(m-n+1, 1) + n;
    }
 
-   return errors;
+   return errors != 3;
 }

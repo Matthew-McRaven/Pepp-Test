@@ -22,5 +22,5 @@ int main(void) {
   unsigned short checksum = 0;
   int n;
   for (n = 0; n <= 12; n++) checksum = (unsigned short)(checksum * 31 + fib(n));
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 32216;
 }

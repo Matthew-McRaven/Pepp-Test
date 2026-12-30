@@ -58,5 +58,5 @@ int main(void) {
       in_word = 0;
     }
   }
-  return sum * 10 + operators * 100 + words;
+  return sum * 10 + operators * 100 + words != 3942;
 }

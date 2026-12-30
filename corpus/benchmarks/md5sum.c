@@ -9,7 +9,7 @@
  */
 // SPDX-License-Identifier: MIT
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-29, from src/md5sum/md5.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/md5sum/md5.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70. The first version of this file in Pepp's git history
    is the unmodified original.
 
@@ -20,7 +20,8 @@
    - Removed the code under DEBUG and ROUNDS, which prints intermediate values.
    - Removed the functions initialise_benchmark, warm_caches, benchmark and verify_benchmark, and the macros
      LOCAL_SCALE_FACTOR and RESULT with the comment on RESULT.
-   - Replaced benchmark_body by main, which hashes the message once and returns the low 15 bits of the result.
+   - Replaced benchmark_body by main, which hashes the message once and compares the low 15 bits of the
+     result with a constant.
    - Added a description of the program. */
 
 // Computes an MD5 digest, rotating 32-bit values by counts loaded from a table.
@@ -157,5 +158,5 @@ void md5(uint8_t *initial_msg, size_t initial_len) {
 int main(void) {
     for (int i = 0; i < MSG_SIZE; i++) message[i] = (uint8_t)i;
     md5(message, MSG_SIZE);
-    return (int)((h0 ^ h1 ^ h2 ^ h3) & 0x7FFF);
+    return (int)((h0 ^ h1 ^ h2 ^ h3) & 0x7FFF) != 29620;
 }

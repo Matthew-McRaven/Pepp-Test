@@ -54,5 +54,5 @@ int main(void) {
       // Multiplying by 257 scales 255 to 65535.
       record(fix16_lerp16(values[i - 1], values[i], (uint16_t)(fractions[k] * 257u)));
     }
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 8726;
 }

@@ -45,14 +45,15 @@
 
 */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-22, from bench/kernel/jfdctint of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from bench/kernel/jfdctint of
    https://github.com/tacle/tacle-bench at commit c6a0d73e47bb. The first version of this file in Pepp's git history is
    the unmodified original. The README cited above is corpus/licenses/ijg.txt.
 
    - Declared the temporaries of the transform, the seed and the checksum as long, since products exceed a 16-bit int.
    - Replaced a left shift of values which can be negative with a multiplication.
    - Reduced the input to samples from -128 to 127, since the products of larger ones overflow a 32-bit long.
-   - Returned a checksum of the coefficients instead of comparing their sum with a constant.
+   - jfdctint_return returns a checksum of the coefficients instead of comparing their sum with a constant. main
+     compares it with a constant.
    - Removed the `_Pragma` annotations, and replaced empty parameter lists with `(void)`.
    - Added a description of the program. */
 
@@ -323,5 +324,5 @@ int main( void )
   jfdctint_init();
   jfdctint_main();
 
-  return ( jfdctint_return() );
+  return ( jfdctint_return() ) != 15052;
 }

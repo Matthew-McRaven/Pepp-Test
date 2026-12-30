@@ -57,5 +57,5 @@ int main(void) {
   for (i = 0; i < 6; i++) record(pcg_setseq_64_xsl_rr_rr_64_random_r(&rng));
   for (i = 0; i < 6; i++)
     for (j = 0; j < 4; j++) record(pcg_setseq_64_rxs_m_xs_64_boundedrand_r(&rng, bounds[i]));
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 29792;
 }

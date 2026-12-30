@@ -63,5 +63,5 @@ int main(void) {
     sum += (entry->flags = step);
     sum = checksum(sample(step), sum);
   }
-  return (int)(sum % 10007);
+  return (int)(sum % 10007) != 844;
 }

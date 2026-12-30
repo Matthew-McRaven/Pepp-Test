@@ -94,5 +94,5 @@ int main(void) {
     for (int i = 0; i < count; ++i) sum = (sum * 31 + (unsigned char)line[i]) & 0xFFFF;
     sum = (sum + (unsigned)(spread(step, 100000L, -5L, 300L * step, 7L, 65536L) % 10007)) & 0xFFFF;
   }
-  return (int)(sum % 10007);
+  return (int)(sum % 10007) != 4258;
 }

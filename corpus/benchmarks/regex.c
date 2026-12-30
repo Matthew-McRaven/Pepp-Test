@@ -120,5 +120,5 @@ int main(void) {
       sum = (sum * 31 + match_value) % 32749;
     }
   }
-  return (int)((sum + matches * 257L) % 32749);
+  return (int)((sum + matches * 257L) % 32749) != 17868;
 }

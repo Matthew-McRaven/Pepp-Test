@@ -19,13 +19,14 @@
    You should have received a copy of the GNU General Public License
    along with this program. If not, see <http://www.gnu.org/licenses/>. */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/tarai/libtarai.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/tarai/libtarai.c of
    https://github.com/mageec/beebs at commit 049ded9f3aeb. The first version of this file in Pepp's git history
    is the unmodified original.
 
    - Removed the #include directive of support.h, and the macro SCALE_FACTOR with its comment.
-   - Replaced the functions benchmark, initialise_benchmark and verify_benchmark by main, which returns the sum of 100
-     results of tarai. The variables x, y and z have initializers instead of the assignments in initialise_benchmark.
+   - Replaced the functions benchmark, initialise_benchmark and verify_benchmark by main, which compares the sum of
+     100 results of tarai with a constant. The variables x, y and z have initializers instead of the assignments in
+     initialise_benchmark.
    - Added a description of the program. */
 
 // Computes the Takeuchi function, which calls itself two or three times in each pass of a loop.
@@ -59,5 +60,5 @@ int main(void) {
     int sum = 0;
     for (int i = 0; i < 100; i++)
         sum += tarai(x, y, z);
-    return sum;
+    return sum != 900;
 }

@@ -40,5 +40,5 @@ static int sum_records(int n) {
 int main(void) {
   int sum = 0;
   for (int n = 0; n < 10; ++n) sum += sum_records(n);
-  return sum;
+  return sum != 3385;
 }

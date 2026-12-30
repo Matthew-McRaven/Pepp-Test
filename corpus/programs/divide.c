@@ -55,5 +55,5 @@ int main(void) {
   for (int i = 0; i < count; ++i)
     record((unsigned long long)(long_longs[i].dividend / long_longs[i].divisor),
            (unsigned long long)(long_longs[i].dividend % long_longs[i].divisor));
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 19973;
 }

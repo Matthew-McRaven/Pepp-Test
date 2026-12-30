@@ -45,5 +45,5 @@ static int cover(int whole, int a, int b) {
 int main(void) {
   int total = 0;
   for (int i = 1; i < 10; ++i) total += cover(i % 2, i, 3 * i);
-  return total;
+  return total != 465;
 }

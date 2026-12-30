@@ -74,5 +74,5 @@ int main(void) {
   sum = (sum + walk(bytes, 60)) & 0xFFFF;
   sum = sum * 3 + (unsigned)plane_size(5, (void *)bytes, (void *)bytes);
   sum = (sum * 3 + (unsigned)operators(6, (void *)bytes)) & 0xFFFF;
-  return (int)((sum ^ (unsigned)trace) % 10007);
+  return (int)((sum ^ (unsigned)trace) % 10007) != 426;
 }

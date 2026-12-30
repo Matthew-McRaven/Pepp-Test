@@ -13,7 +13,7 @@
 
    Original code from: https://github.com/tz1/qrduino */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/qrduino/qrencode.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/qrduino/qrencode.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70.
 
    Copyright 2010, tz@execpc.com. Embench dropped this line, taken from the README of https://github.com/tz1/qrduino,
@@ -32,8 +32,8 @@
      src/qrduino/qrtest.c with its null. Replaced `static const char *in_encode` with `static unsigned char message[]`.
    - Replaced the buffers `&strinbuf[max]` and qrframe with the local arrays ecbuf and genpoly, and the variable
      eccblkwid with the macro ECLEN, 10, its value for version 2 at level L.
-   - Added main. It replaces the comparison of the QR frame in verify_benchmark with a checksum of the error correction
-     bytes.
+   - Added main. It compares a checksum of the error correction bytes with a constant instead of calling
+     verify_benchmark, which compares the QR frame.
    - Added a description of the program.
    - The bodies of modnn, initrspoly and appendrs and the values of g0log and g0exp are unchanged, apart from
      the removed call of gentables.
@@ -128,5 +128,5 @@ int main(void) {
   appendrs(message, sizeof message, ecbuf, ECLEN, genpoly);
   unsigned short checksum = 0;
   for (int i = 0; i < ECLEN; ++i) checksum = (unsigned short)(checksum * 31 + ecbuf[i]);
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 25652;
 }

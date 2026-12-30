@@ -34,7 +34,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 =============================================================================*/
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from source/f64_div.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from source/f64_div.c of
    https://github.com/ucb-bar/berkeley-softfloat-3 at commit c7108fe3ed41. Pepp's git history holds the
    unmodified originals of this file and, under test/corpus/programs/f64_div, of the joined files.
 
@@ -47,7 +47,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
    - Kept only the softfloat_approxRecip32_1 which SOFTFLOAT_FAST_DIV64TO32 selects.
    - Defined UINT64_C and the integer types of stdint.h here. Each type has its exact width, since the uint_fast types
      of a host are wider.
-   - Added checksum, record, values, record_quotients and main, which returns a checksum of the quotients and flags.
+   - Added checksum, record, values, record_quotients and main, which compares a checksum of the quotients and
+     flags with a constant.
    - Added a description of the program. */
 
 // Divides binary64 values in integer arithmetic, with a struct returned by value and type punning through a union.
@@ -502,5 +503,5 @@ int main( void )
     record_quotients( softfloat_round_min );
     record_quotients( softfloat_round_max );
     record_quotients( softfloat_round_near_maxMag );
-    return checksum & 0x7FFF;
+    return (checksum & 0x7FFF) != 17654;
 }

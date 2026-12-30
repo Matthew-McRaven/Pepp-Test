@@ -30,5 +30,5 @@ int main(void) {
     accumulator = functions[i % count](accumulator, i % 5 + 1);
     if (accumulator > largest) largest = accumulator;
   }
-  return largest;
+  return largest != 868;
 }

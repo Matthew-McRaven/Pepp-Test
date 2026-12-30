@@ -82,5 +82,5 @@ int main(void) {
   const int check_count = sizeof checks / sizeof checks[0];
   int result = 0;
   for (int i = 0; i < check_count; ++i) result |= checks[i] << i;
-  return result;
+  return result != 16383;
 }

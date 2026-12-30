@@ -33,7 +33,7 @@
  * $Id: example-buffer.c,v 1.5 2005/10/07 05:21:33 adam Exp $
  */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-22, from example-buffer.c of Protothreads 1.4
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from example-buffer.c of Protothreads 1.4
    (http://dunkels.com/adam/download/pt-1.4.tar.gz), under the BSD license above. The first version of this file in
    Pepp's git history is the unmodified original.
 
@@ -46,8 +46,8 @@
      the two calls joined by & in driver_thread with a call of it. C does not specify which call runs first
      (C23 6.5.2.2p8), and both update the checksum, so compilers could compute different results.
    - Removed the calls of usleep and Sleep from the loop of main, with their #ifdef and comment.
-   - main counts the iterations of that loop, adds the count to the checksum, and returns the low 15 bits of the
-     checksum instead of 0.
+   - main counts the iterations of that loop, adds the count to the checksum, and compares the low 15 bits of
+     the checksum with a constant.
    - Added a description of the program. */
 
 // A producer and a consumer share a bounded buffer, and each resumes inside its loop through a switch.
@@ -181,5 +181,5 @@ main(void)
     ++iterations;
   }
   checksum = (unsigned short)(checksum + iterations);
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 29251;
 }

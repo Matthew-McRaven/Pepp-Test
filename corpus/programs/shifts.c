@@ -46,5 +46,5 @@ int main(void) {
       record(long_longs[i] >> count);
       record((unsigned _BitInt(64))((_BitInt(64))long_longs[i] >> count));
     }
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 28294;
 }

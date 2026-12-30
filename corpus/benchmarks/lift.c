@@ -19,7 +19,7 @@
 
 */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-22, from bench/app/lift of https://github.com/tacle/tacle-bench
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from bench/app/lift of https://github.com/tacle/tacle-bench
    at commit c6a0d73e47bb.
 
    - Merged liftlibcontrol.h, liftlibcontrol.c, liftlibio.h and liftlibio.c into this file, and reordered the
@@ -32,8 +32,8 @@
    - Removed lift_return, whose expected value holds only for the all-zero input.
    - Replaced the zero input of lift_main with lift_stimulus, which simulates a car and two button presses, and lowered
      the number of periods from 1001 to 450.
-   - Added the function lift_fold, a checksum of the LED words in lift_main, and a main which returns a checksum of
-     the outputs and the final state.
+   - Added the function lift_fold, a checksum of the LED words in lift_main, and a main which compares a checksum
+     of the outputs and the final state with a constant.
    - Added a description of the program.
    - Reformatted with clang-format. */
 
@@ -444,5 +444,5 @@ int main(void) {
   checksum = lift_fold(checksum, lift_directionUp);
   checksum = lift_fold(checksum, lift_dbgCnt);
   checksum = lift_fold(checksum, lift_car_height);
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 14487;
 }

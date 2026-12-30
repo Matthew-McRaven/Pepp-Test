@@ -31,5 +31,5 @@ int main(void) {
     energy += ((long)output * output) >> 8;
   }
   const int scaled_energy = (int)((energy / 10) >> 8);
-  return quotient_remainder_sum + scaled_energy;
+  return quotient_remainder_sum + scaled_energy != 9011;
 }

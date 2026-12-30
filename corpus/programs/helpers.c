@@ -27,5 +27,5 @@ int main(void) {
   int spread = 0;
   for (int i = 1; i < 8; ++i)
     spread = max(spread, distance(clamp(samples[i], -100, 100), clamp(samples[i - 1], -100, 100)));
-  return total + spread;
+  return total + spread != 352;
 }

@@ -14,7 +14,7 @@
    Originally from https://github.com/BonzaiThePenguin/WikiSort and placed
    into public domain. */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/wikisort/libwikisort.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/wikisort/libwikisort.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70. The first version of this file in Pepp's git history
    is the unmodified original.
 
@@ -28,8 +28,8 @@
      and the comparison was always true.
    - Lowered the number of elements from 400 to 150, and the size of the cache from 512 to 8. Every merge fits in the
      larger cache, so most of WikiSort never ran.
-   - Replaced the benchmark harness, with its scale factors and table of expected results, by a main which returns a
-     checksum of the sorted arrays.
+   - Replaced the benchmark harness, with its scale factors and table of expected results, by a main which compares a
+     checksum of the sorted arrays with a constant.
    - Removed the editor settings at the end.
    - Added a description of the program. */
 
@@ -1005,5 +1005,5 @@ main (void)
 	}
     }
 
-  return (int) checksum;
+  return (int) checksum != 25648;
 }

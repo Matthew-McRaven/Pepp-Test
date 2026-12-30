@@ -141,5 +141,5 @@ int main(void) {
       for (int j = 0; j < COUNT(formats); ++j) sum = check_round_trip(sum, value, &formats[j]);
     }
   }
-  return (int)sum;
+  return (int)sum != 22427;
 }

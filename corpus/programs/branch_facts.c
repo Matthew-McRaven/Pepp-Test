@@ -34,5 +34,5 @@ int main(void) {
       else sum += 1000;
     }
   }
-  return sum;
+  return sum != 1003;
 }

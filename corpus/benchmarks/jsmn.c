@@ -1,4 +1,4 @@
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from example/simple.c of https://github.com/zserge/jsmn at commit
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from example/simple.c of https://github.com/zserge/jsmn at commit
    25647e692c79, under the MIT license in jsmn/jsmn.h. The first version of this file in Pepp's git history is the
    unmodified original.
 
@@ -9,7 +9,8 @@
    - Added MALFORMED, an array of malformed texts.
    - main now counts the tokens before parsing, and parses each text in MALFORMED. The count, the type and size of each
      token, and the result for each malformed text go into the checksum.
-   - main takes void, and returns the low 15 bits of the checksum instead of EXIT_SUCCESS.
+   - main takes void, and compares the low 15 bits of the checksum with a constant instead of returning
+     EXIT_SUCCESS.
    - Added a description of the program. */
 
 // Splits JSON text into an array of tokens, finds members by key, and rejects malformed texts.
@@ -121,5 +122,5 @@ int main(void) {
     checksum = (unsigned short)(checksum * 31 + r);
   }
 
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 17711;
 }

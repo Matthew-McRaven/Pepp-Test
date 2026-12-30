@@ -20,4 +20,4 @@ static int walk(int n, int sum) {
   return walk(n - 1, sum + (n & 3));
 }
 
-int main(void) { return walk(900, 0); }
+int main(void) { return walk(900, 0) != 1350; }

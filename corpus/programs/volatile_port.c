@@ -24,5 +24,5 @@ int main(void) {
     port = first + second;
     port = port + 1;
   }
-  return (int)port;
+  return (int)port != 127;
 }

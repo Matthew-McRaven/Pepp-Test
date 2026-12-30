@@ -14,7 +14,7 @@
    Some of this code is referenced by the book the Hacker's Delight (which
    placed it in the public domain).  See http://www.hackersdelight.org/ */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/aha-mont64/mont64.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/aha-mont64/mont64.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70. The first version of this file in Pepp's git history
    is the unmodified original.
 
@@ -23,8 +23,8 @@
    - Removed the version of mulul64 which uses __int128, so every compiler multiplies with the portable version.
    - Removed the functions warm_caches, benchmark and verify_benchmark.
    - Moved initialise_benchmark above main, which calls it.
-   - Replaced benchmark_body by main, which runs the body once. It returns a checksum of the product, or -1 if a check
-     fails.
+   - Replaced benchmark_body by main, which runs the body once. It returns 0 only if both checks pass and
+     a checksum of the product equals a constant.
    - Removed the editor settings at the end.
    - Added a description of the program. */
 
@@ -295,5 +295,5 @@ int main(void)
 
   if (errors)
     return -1;
-  return (int)((p ^ p >> 16 ^ p >> 32 ^ p >> 48) & 0x7FFF);
+  return (int)((p ^ p >> 16 ^ p >> 32 ^ p >> 48) & 0x7FFF) != 1895;
 }

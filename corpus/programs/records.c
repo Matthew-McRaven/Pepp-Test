@@ -34,5 +34,5 @@ int main(void) {
   int tagged_weight = 0;
   for (int i = 0; i < count; ++i)
     if (items[i].tag == 'a') tagged_weight += items[i].weight;
-  return light_value * 10 + tagged_weight;
+  return light_value * 10 + tagged_weight != 2015;
 }

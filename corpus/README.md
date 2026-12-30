@@ -3,20 +3,26 @@
 `manifest.json` lists the C programs used to measure and test Pepp's C compiler. The tools in `test/corpus` of Pepp find
 programs through the manifest, never by listing a directory.
 
-Each entry gives a `name`, a `source` path relative to this directory, and the `result` returned by `main`. For an entry
-with `skip`, the tools report the reason instead of running the program.
+Each entry gives a `name` and a `source` path relative to this directory. For an entry with `skip`, the tools report the
+reason instead of running the program.
 
 `benchmarks/` holds the programs written independently of the compiler's passes, and `programs/` the others. An entry of
 a benchmark also has `"benchmark": true`. Pepp's tools average the benchmarks apart from the other programs. A name must
 be unique across both directories.
 
-The programs do no input or output, and report only through `main`'s result. A program includes the
-standard header of each library function it calls, but never a file of Pepp. Each program has a comment saying
-what it exercises. In a program adapted from another project, the upstream header and then a notice come before that
-comment. The notice gives the source commit, the date and every change. A later edit of such a file must update the list
-and the date. When you add a program, keep every `int` within 16 bits and every `long` within 32, then copy its result
-from `make results` into `manifest.json`. For a program from a new project, add its license to `licenses/` and
-to the table in `licenses/README.md`.
+The programs do no input or output. `main` compares the program's result with a constant, and returns 0 only if they
+are equal. A program includes the standard header of each library function it calls, but never a file of Pepp. Each
+program has a comment saying what it exercises. In a program adapted from another project, the upstream header and then
+a notice come before that comment. The notice gives the source commit, the date and every change. A later edit of such
+a file must update the list and the date.
+
+To add a program:
+
+- Keep every `int` within 16 bits and every `long` within 32.
+- End `main` with `return value != N;`, where N is the expected value. To get N, print the value on the host with a
+  temporary `printf`. Any other `return` of `main` must be nonzero.
+- Run `make check`, which compiles every program with the host compiler and checks that each returns 0.
+- If the program comes from a new project, add its license to `licenses/` and to the table in `licenses/README.md`.
 
 ## Coverage
 

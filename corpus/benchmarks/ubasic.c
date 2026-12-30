@@ -29,7 +29,7 @@
  *
  */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from tests.c of https://github.com/adamdunkels/ubasic at commit
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from tests.c of https://github.com/adamdunkels/ubasic at commit
    cc07193c231e. The first version of this file in Pepp's git history is the unmodified original.
 
    - Removed the #include directives of time.h, stdio.h and assert.h, and included ubasic/tokenizer.c and
@@ -39,7 +39,7 @@
    - Added program_gosub, copied from use-ubasic.c in the same commit, and program_primes.
    - Removed the timing and the messages from run.
    - Replaced each assertion with a call of record. Added calls which run the new programs and record the result of
-     program_primes. main returns the low 15 bits of the checksum.
+     program_primes. main compares the low 15 bits of the checksum with a constant.
    - Added a description of the program. */
 
 // Interprets BASIC source text with a recursive-descent parser, and looks up jump targets in a linked list.
@@ -168,6 +168,6 @@ main(void)
   run(program_primes);
   record(ubasic_get_variable(2));
 
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 21474;
 }
 /*---------------------------------------------------------------------------*/

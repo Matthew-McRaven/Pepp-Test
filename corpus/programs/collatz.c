@@ -34,5 +34,5 @@ int main(void) {
       start = n;
     }
   }
-  return start * 256 + longest;
+  return start * 256 + longest != 7023;
 }

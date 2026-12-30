@@ -32,5 +32,5 @@ int main(void) {
   insertion_sort(values, 10);
   int weighted = 0;
   for (int i = 0; i < 10; ++i) weighted += (i + 1) * values[i];
-  return weighted;
+  return weighted != 1933;
 }

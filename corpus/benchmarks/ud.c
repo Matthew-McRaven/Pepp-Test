@@ -11,7 +11,7 @@
 
    SPDX-License-Identifier: GPL-3.0-or-later */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-22, from src/ud/libud.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from src/ud/libud.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70.
 
    - Removed `#include <string.h>`, `#include "support.h"`, the macro LOCAL_SCALE_FACTOR, the variable
@@ -21,8 +21,8 @@
    - Changed benchmark_body: replaced the parameters lsf and gsf with `void`, and removed the two loops repeating the
      body and `__attribute__((noinline))`. Replaced `chkerr = ludcmp(nmax, n);` and `return chkerr;` with
      `return ludcmp(nmax, n);`, and removed the commented-out `chkerr = ludcmp(nmax, n, eps);`.
-   - Added main. It replaces the comparison in verify_benchmark with a checksum of x and of the result of
-     benchmark_body.
+   - Added main. It compares a checksum of x and of the result of benchmark_body with a constant instead of calling
+     verify_benchmark.
    - Added a description of the program.
    - The body of ludcmp, the loops filling a and b, and the declarations of a, b, x and ludcmp are unchanged.
    - Reformatted with clang-format. */
@@ -169,5 +169,5 @@ int main(void) {
   const int result = benchmark_body();
   unsigned short checksum = (unsigned short)result;
   for (int i = 0; i < 20; ++i) checksum = (unsigned short)(checksum * 31 + x[i]);
-  return checksum & 0x7FFF;
+  return (checksum & 0x7FFF) != 29313;
 }

@@ -48,5 +48,5 @@ int main(void) {
   const int length = (int)sizeof message - 1;
   const unsigned short crc = crc_bitwise(message, length);
   if (crc != crc_nibbles(message, length)) return -1;
-  return (int)crc;
+  return (int)crc != 10673;
 }

@@ -38,5 +38,5 @@ int main(void) {
     nodes[i].value = (i + 1) * (i + 1);
     nodes[i].next = i + 1 < count ? &nodes[i + 1] : 0;
   }
-  return sum(nodes) + xor_to(100);
+  return sum(nodes) + xor_to(100) != 22240;
 }

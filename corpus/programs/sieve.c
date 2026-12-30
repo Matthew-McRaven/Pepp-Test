@@ -52,5 +52,5 @@ int main(void) {
   unsigned long checksum = 0UL;
   int i;
   for (i = 0; i < sizeof limits / sizeof limits[0]; i++) checksum = checksum * 31UL + sieve(limits[i]);
-  return (int)checksum;
+  return (int)checksum != 1904;
 }

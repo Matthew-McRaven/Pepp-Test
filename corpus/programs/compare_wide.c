@@ -34,5 +34,5 @@ int main(void) {
       if (values[i] < values[j]) ++signed_count;
       if ((unsigned long long)values[i] < (unsigned long long)values[j]) ++unsigned_count;
     }
-  return 100 * signed_count + unsigned_count;
+  return 100 * signed_count + unsigned_count != 2813;
 }

@@ -54,5 +54,5 @@ dkms.conf
 # debug information files
 *.dwo
 
-# Output of make results
+# Output of make check
 /corpus/build/

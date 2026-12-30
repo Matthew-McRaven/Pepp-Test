@@ -45,5 +45,5 @@ int main(void) {
   add_items(&queue);
   const int sum = queue.total;
   remove_items(&queue);
-  return sum * 100 + count_multiples(2) * 10 + count_multiples(5) + queue.total;
+  return sum * 100 + count_multiples(2) * 10 + count_multiples(5) + queue.total != 2949;
 }

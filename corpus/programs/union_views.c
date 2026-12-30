@@ -32,5 +32,5 @@ int main(void) {
   const int count = sizeof values / sizeof values[0];
   int sum = 0;
   for (int i = 0; i < count; ++i) sum += sum_bytes(values[i]);
-  return sum;
+  return sum != 2686;
 }

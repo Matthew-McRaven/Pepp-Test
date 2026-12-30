@@ -16,13 +16,14 @@
 
 */
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from bench/sequential/ndes/ndes.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-30, from bench/sequential/ndes/ndes.c of
    https://github.com/tacle/tacle-bench at commit c6a0d73e47bb. The first version of this file in Pepp's git history
    is the unmodified original.
 
    - Removed volatile from the eight arrays which had it, since cc rejects a volatile array.
    - Added the missing braces to the last loop of ndes_cyfun. Without them, the function always set *iout to 0.
-   - ndes_return returns a checksum of the output block instead of comparing a part of the key with 8390656.
+   - ndes_return returns a checksum of the output block instead of comparing a part of the key with 8390656. main
+     compares the checksum with a constant.
    - Added a description of the program. */
 
 // Decrypts a 64-bit block with DES, passing records of 8 and 12 bytes by value.
@@ -399,5 +400,5 @@ int main( void )
   ndes_init();
   ndes_main();
 
-  return ( ndes_return() );
+  return ( ndes_return() ) != 26680;
 }

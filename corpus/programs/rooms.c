@@ -45,5 +45,5 @@ int main(void) {
     if (floor > 0) totals.upstairs += 1;
     totals.volume += volume_of(i, i + 1, floor);
   }
-  return totals.volume * 10 + totals.upstairs;
+  return totals.volume * 10 + totals.upstairs != 11124;
 }

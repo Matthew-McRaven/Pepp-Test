@@ -61,5 +61,5 @@ int main(void) {
   for (int i = 0; i < long_long_count; ++i) long_long_sum += (i + 1) * switch_long_long(long_longs[i]);
   int int_sum = 0;
   for (int i = -5; i < 5; ++i) int_sum += switch_int(i);
-  return 100 * long_sum + 10 * long_long_sum + int_sum;
+  return 100 * long_sum + 10 * long_long_sum + int_sum != 19945;
 }

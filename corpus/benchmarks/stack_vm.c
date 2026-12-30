@@ -150,5 +150,5 @@ int main(void) {
   const int gcd = run(gcd_code, 1071, 462);
   const int fibonacci = run(fib_code, 9, 0);
   const int prime_count = run(primes_code, 30, 0);
-  return (gcd * 31 + fibonacci) * 31 + prime_count;
+  return (gcd * 31 + fibonacci) * 31 + prime_count != 21245;
 }
