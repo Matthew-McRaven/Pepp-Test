@@ -4,10 +4,13 @@
 programs through the manifest, never by listing a directory.
 
 Each entry gives a `name`, a `source` path relative to this directory, and the `result` returned by `main`. For an entry
-with `skip`, the tools report the reason instead of running the program. `"benchmark": true` marks a program written
-independently of the compiler's passes. Pepp's tools average these programs apart from the others.
+with `skip`, the tools report the reason instead of running the program.
 
-The programs in `programs/` do no input or output, and report only through `main`'s result. A program includes the
+`benchmarks/` holds the programs written independently of the compiler's passes, and `programs/` the others. An entry of
+a benchmark also has `"benchmark": true`. Pepp's tools average the benchmarks apart from the other programs. A name must
+be unique across both directories.
+
+The programs do no input or output, and report only through `main`'s result. A program includes the
 standard header of each library function it calls, but never a file of Pepp. Each program has a comment saying
 what it exercises. In a program adapted from another project, the upstream header and then a notice come before that
 comment. The notice gives the source commit, the date and every change. A later edit of such a file must update the list

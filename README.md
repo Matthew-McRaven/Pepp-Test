@@ -33,7 +33,8 @@ state their own terms.
 `corpus` holds the C programs used to measure and test Pepp's C compiler. They come from
 https://github.com/Matthew-McRaven/Pepp at commit `3974e7502e9d5206d656c106c6a4227b2a40b30d`.
 
-- `corpus/programs` and `corpus/Makefile` come from `test/corpus`. Later commits change some of the programs.
+- `corpus/programs`, `corpus/benchmarks` and `corpus/Makefile` come from `test/corpus`, where `programs` held the
+  benchmarks too. Later commits change the Makefile and some of the programs.
 - `corpus/manifest.json` holds the entries of `test/corpus/manifest.json`, except those of the book figures.
 - `corpus/licenses` holds the license texts from `data/about/dep`.
 
