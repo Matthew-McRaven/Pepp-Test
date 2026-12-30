@@ -3,7 +3,7 @@
 /* { dg-skip-if "too much code for pdp11" { "pdp11-*-*" } } */
 /* { dg-skip-if "jumps too far for eBPF" { bpf-*-* } } */
 /* { dg-timeout-factor 4.0 } */
-/* { dg-skip-if "the object code exceeds 64 KiB at -O0" { pep10-*-* } { "-O0" } } */
+/* { dg-skip-if "the object code exceeds 64 KiB at -O0, and cc nears the time limit at -O1" { pep10-*-* } { "-O0" "-O1" } } */
 
 /* This testcase exposed two branch shortening bugs on powerpc.  */
 
