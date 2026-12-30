@@ -9,12 +9,11 @@
  */
 // SPDX-License-Identifier: MIT
 
-/* Modified for Pepp by Matthew McRaven on 2026-12-26, from src/md5sum/md5.c of
+/* Modified for Pepp by Matthew McRaven on 2026-12-29, from src/md5sum/md5.c of
    https://github.com/embench/embench-iot at commit 09c2ed8c3b70. The first version of this file in Pepp's git history
    is the unmodified original.
 
-   - Replaced the #include directives with definitions of memcpy, included from core/crt/libc, and of the types uint8_t
-     and uint32_t.
+   - Replaced the #include directives with one of <string.h>, and with definitions of the types uint8_t and uint32_t.
    - Replaced each allocation from the heap with a static array, and removed the heap.
    - Assembled each word of a chunk from its bytes, and stored the length byte by byte, since the original needs a
      little-endian processor.
@@ -26,7 +25,7 @@
 
 // Computes an MD5 digest, rotating 32-bit values by counts loaded from a table.
 
-#include "../../../core/crt/libc/memcpy.c"
+#include <string.h>
 
 typedef unsigned char uint8_t;
 // No standard type has exactly 32 bits on both Pep/10 and an LP64 host.
